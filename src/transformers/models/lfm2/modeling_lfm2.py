@@ -163,7 +163,6 @@ class Lfm2HybridConvCache:
                 dtype=self._dtype,
                 device=device,
             )
-            torch._dynamo.mark_static_address(conv_state)
             self.conv_cache.append(conv_state)
             self.key_cache.append(torch.tensor([]))
             self.value_cache.append(torch.tensor([]))
@@ -595,7 +594,6 @@ class Lfm2Model(Lfm2PreTrainedModel):
         self.layers = nn.ModuleList(
             [Lfm2DecoderLayer(config, layer_idx) for layer_idx in range(config.num_hidden_layers)]
         )
-        self.rotary_emb = Lfm2RotaryEmbedding(config=config)
         self.gradient_checkpointing = False
         self.pos_emb = Lfm2RotaryEmbedding(config)
         self.embedding_norm = Lfm2RMSNorm(config.hidden_size, eps=config.norm_eps)
